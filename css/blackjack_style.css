@@ -1,0 +1,94 @@
+/* Define a container for the cards */
+#dealer, #player {
+    display: flex;
+    flex-direction: row;
+    align-items: center;  /* Centers cards vertically */
+    justify-content: center;  /* Centers cards horizontally */
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: transparent; /* Completely transparent background */
+    border-radius: 8px;
+    min-height: 120px; /* Minimum height for visual alignment */
+    border: none; /* Remove border completely */
+}
+
+/* Style for the images of the cards */
+#dealer img, #player img {
+    width: 80px; /* Card width */
+    height: auto; /* Maintain aspect ratio */
+    margin-right: 10px; /* Space between cards */
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow for cards */
+}
+
+/* Style for when "X" is shown for the hidden card */
+#dealer span {
+    width: 80px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark background for hidden card with some transparency */
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+/* Style for game status */
+#game_status {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: transparent; /* Completely transparent background */
+    border-radius: 8px;
+    border: none; /* Remove border completely */
+}
+
+/* Debug section */
+#sec_debug {
+    margin-top: 30px;
+    background-color: transparent; /* Completely transparent background */
+    padding: 15px;
+    border-radius: 8px;
+    border: none; /* Remove border completely */
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    #dealer, #player {
+        flex-direction: column; /* Stack cards vertically on smaller screens */
+        align-items: flex-start; /* Align items to start */
+    }
+
+    #dealer img, #player img {
+        margin-bottom: 10px; /* Space between cards */
+    }
+
+    #dealer span {
+        margin-bottom: 10px; /* Space for hidden card */
+    }
+}
+
+body {
+    background-image: url('../img/png/blackJackTable.png'); /* Check if the path is correct */
+    background-size: cover; /* Makes the image cover the whole page */
+    background-repeat: no-repeat; /* Prevents tiling */
+    background-position: center; /* Centers the image */
+    background-attachment: fixed; /* Keeps image fixed during scroll */
+    color: #fff; /* Adjusts text color for better readability on a background */
+}
+
+
+
+
+
+
+
+
+
+
+
