@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**Blackjack 25** is a browser version of the classic card game with a twist: the target is 25 points instead of 21. The player asks for cards or stops, the dealer answers, and the closest hand to 25 wins. A higher target means longer hands and more risk in each decision.
+
+The project was developed from scratch in **2024** for the *Multimedia Content Production (Produção de Conteúdos Multimédia)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**. The main goal was to separate the rules of a game from its interface, using classes and DOM events without a framework.
+
+A `Blackjack` class knows the deck, the hands, the points and the state of the game, but it does not know that a page exists. Another file listens to the buttons and draws the cards. Thanks to this division, the rules have automated tests that run without a browser.
+
 <div align="center">
-  <a href="preview/blackjack.mp4"><img src="preview/blackjack.gif" alt="Blackjack demo" width="800"></a>
+  <a href="preview/blackjack.mp4"><img src="preview/blackjack.webp" alt="Blackjack 25: some rounds" width="800"></a>
   <br>
   <a href="preview/blackjack.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **Blackjack 25**, an academic project developed from scratch in **2024** for the *Multimedia Content Production (Produção de Conteúdos Multimédia)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**.
-
-The primary goal of this project is to separate the rules of a game from its interface, using classes and DOM events without a framework.
-
 > [!NOTE]
 > The project was revised after the course: a scoreboard, new rules checks and automated tests were added.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -78,9 +76,28 @@ The primary goal of this project is to separate the rules of a game from its int
 
 ### Features & Key Highlights
 
-**Target of 25 Points:** the usual Blackjack rules, with a higher limit.
+**Target of 25 Points:** the usual Blackjack rules, with a higher limit. The dealer stops asking for cards at 21.
+
+<div align="center">
+  <img src="preview/playing.png" alt="Round in progress" width="800">
+  <br>
+  <em>Round in progress</em>
+</div>
+
+**Complete Results:** the game identifies wins, losses, draws and hands above the limit.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="preview/result-1.png" alt="End of a round" width="390"><br><em>End of a round</em></td>
+      <td align="center"><img src="preview/result-2.png" alt="End of another round" width="390"><br><em>End of another round</em></td>
+    </tr>
+  </table>
+</div>
 
 **Smart Aces:** an ace is worth 11 or 1, according to the hand.
+
+**Full Deck:** 52 cards are shuffled in each game, and no card can appear twice.
 
 **Saved Scoreboard:** the results stay in the browser between visits.
 
@@ -106,6 +123,20 @@ flowchart LR
 | `js/blackjack_manager.js` | Buttons, cards on the page and scoreboard |
 | `tests` | Rules of the game |
 
+### A Round
+
+```mermaid
+stateDiagram-v2
+    [*] --> PlayerTurn: first cards
+    PlayerTurn --> PlayerTurn: new card
+    PlayerTurn --> Lost: more than 25 points
+    PlayerTurn --> DealerTurn: stand
+    DealerTurn --> DealerTurn: new card
+    DealerTurn --> Result: dealer stops
+    Lost --> [*]
+    Result --> [*]: closest hand to 25 wins
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -115,6 +146,8 @@ flowchart LR
 
 * **State before interface:** with the rules in a class, they can be tested without a browser.
 * **Clear states:** the game always knows who won, who lost and whether it has ended.
+* **Shuffle well:** cards are taken from random positions until the deck ends, so every order is possible.
+* **Aces need a loop:** a hand can have several aces, and each one may have to change from 11 to 1.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
