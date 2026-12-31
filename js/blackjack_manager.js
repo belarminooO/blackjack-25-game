@@ -1,7 +1,25 @@
 let game = null;
 
-function debug(obj) {
-    document.getElementById('debug').innerHTML = JSON.stringify(obj);
+// Resultados guardados no browser: vitorias do jogador, do dealer e empates
+let scoreboard = JSON.parse(localStorage.getItem('blackjack_scoreboard')) || { player: 0, dealer: 0, draws: 0 };
+
+function updateScoreboard(state) {
+    if (state.playerWon || state.dealerBusted) {
+        scoreboard.player += 1;
+    } else if (state.dealerWon || state.playerBusted) {
+        scoreboard.dealer += 1;
+    } else if (state.draw) {
+        scoreboard.draws += 1;
+    }
+
+    localStorage.setItem('blackjack_scoreboard', JSON.stringify(scoreboard));
+    showScoreboard();
+}
+
+function showScoreboard() {
+    document.getElementById('player_wins').innerText = scoreboard.player;
+    document.getElementById('dealer_wins').innerText = scoreboard.dealer;
+    document.getElementById('draws').innerText = scoreboard.draws;
 }
 
 function buttonsInitialization() {
@@ -20,7 +38,7 @@ function clearPage() {
     document.getElementById('dealer').innerHTML = '';
     document.getElementById('player').innerHTML = '';
     document.getElementById('game_status').innerHTML = '';
-    document.getElementById('debug').innerHTML = '';
+    document.getElementById('game_status').className = '';
 }
 
 function newGame() {
@@ -32,6 +50,7 @@ function newGame() {
     game.dealerMove(); // Segunda carta do dealer virada para baixo (mostrar "X")
 
     buttonsInitialization();
+    showScoreboard();
     updatePlayer(game.getGameState());
     updateDealer(game.getGameState());
 }
@@ -51,7 +70,16 @@ function finalScore(state) {
         statusMessage = "It's a draw!";
     }
 
-    document.getElementById('game_status').innerHTML = statusMessage;
+    let gameStatus = document.getElementById('game_status');
+    gameStatus.innerHTML = statusMessage;
+
+    if (state.playerWon || state.dealerBusted) {
+        gameStatus.className = 'win';
+    } else if (state.draw) {
+        gameStatus.className = 'draw';
+    } else {
+        gameStatus.className = 'lose';
+    }
 }
 
 function updateDealer(state) {
@@ -104,21 +132,24 @@ function updatePlayer(state) {
     document.getElementById('player_points').innerText = game.getCardsValue(playerCards);
 
     if (state.gameEnded) {
-        finalScore(state);
-        finalizeButtons();
+        updateDealer(state); // Mostra a carta escondida do dealer
     }
 }
 
 
 function dealerNewCard() {
     let state = game.dealerMove();
-    updateDealer(state);
     return state;
 }
 
 function playerNewCard() {
     let state = game.playerMove();
     updatePlayer(state);
+
+    if (state.gameEnded) {
+        updateScoreboard(state);
+    }
+
     return state;
 }
 
@@ -128,9 +159,10 @@ function dealerFinish() {
 
     while (!state.gameEnded) {
         state = dealerNewCard();
-   
-        updateDealer(state);  // Ensure final update of dealer's hand once the dealer finishes
     }
+
+    updateDealer(state); // Mostra a mao final do dealer, mesmo quando nao precisou de mais cartas
+    updateScoreboard(state);
 }    
 
 function printCard(container, card) {

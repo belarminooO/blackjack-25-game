@@ -39,7 +39,7 @@
 #game_status {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #333;
+    color: #fff;
     text-align: center;
     margin-top: 20px;
     padding: 10px;
@@ -48,20 +48,51 @@
     border: none; /* Remove border completely */
 }
 
-/* Debug section */
-#sec_debug {
-    margin-top: 30px;
-    background-color: transparent; /* Completely transparent background */
-    padding: 15px;
+/* Cor do resultado do jogo */
+#game_status {
+    min-height: 60px;
+}
+
+#game_status.win {
+    color: #7dff9b;
+}
+
+#game_status.lose {
+    color: #ff9c9c;
+}
+
+#game_status.draw {
+    color: #ffe08a;
+}
+
+/* Placar dos jogos */
+#scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+#scoreboard p {
+    padding: 8px 20px;
     border-radius: 8px;
-    border: none; /* Remove border completely */
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+#scoreboard span {
+    font-weight: bold;
+}
+
+/* Botoes do jogo */
+#game .btn {
+    min-width: 110px;
 }
 
 /* Responsive design for smaller screens */
 @media (max-width: 768px) {
     #dealer, #player {
-        flex-direction: column; /* Stack cards vertically on smaller screens */
-        align-items: flex-start; /* Align items to start */
+        flex-wrap: wrap; /* Cards go to the next line on smaller screens */
+        gap: 8px;
     }
 
     #dealer img, #player img {
@@ -81,14 +112,3 @@ body {
     background-attachment: fixed; /* Keeps image fixed during scroll */
     color: #fff; /* Adjusts text color for better readability on a background */
 }
-
-
-
-
-
-
-
-
-
-
-

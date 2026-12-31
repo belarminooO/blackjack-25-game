@@ -135,3 +135,8 @@ class Blackjack {
         this.dealerTurn = turn;
     }
 }
+
+// Permite usar a classe nos testes (node --test), sem afetar o browser
+if (typeof module !== 'undefined') {
+    module.exports = { Blackjack };
+}
