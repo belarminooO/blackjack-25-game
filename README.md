@@ -28,6 +28,12 @@
       </ul>
     </li>
     <li><a href="#architecture">Architecture</a></li>
+    <li>
+      <a href="#how-it-works">How It Works</a>
+      <ul>
+        <li><a href="#life-of-a-round">Life of a Round</a></li>
+      </ul>
+    </li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -120,7 +126,14 @@ flowchart LR
 | `js/blackjack_manager.js` | Buttons, cards on the page and scoreboard |
 | `tests` | Rules of the game |
 
-### A Round
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- HOW IT WORKS -->
+## How It Works
+
+### Life of a Round
 
 ```mermaid
 stateDiagram-v2
