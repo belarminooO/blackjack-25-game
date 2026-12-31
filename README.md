@@ -195,7 +195,11 @@ Start a game, ask for cards or stand, and try to get closer to 25 than the deale
 <!-- CONTACT -->
 ## Contact
 
-Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
+Belarmino Sacate
+
+<img src="https://skillicons.dev/icons?i=linkedin" width="20" alt="LinkedIn"/> [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/)
+
+<img src="https://skillicons.dev/icons?i=gmail" width="20" alt="Email"/> [belarmino.s.bs@gmail.com](mailto:belarmino.s.bs@gmail.com)
 
 Project Link: [https://github.com/belarminooO/blackjack-25-game](https://github.com/belarminooO/blackjack-25-game)
 
