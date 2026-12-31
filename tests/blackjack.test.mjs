@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { Blackjack } = require('../TP_2/js/blackjack_object.js');
+const { Blackjack } = require('../js/blackjack_object.js');
 
 const cards = (...values) => values.map((n) => ({ n, suit: 'hearts' }));
 
